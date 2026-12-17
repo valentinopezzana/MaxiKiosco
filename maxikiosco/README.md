@@ -15,8 +15,8 @@ Aplicación web en PHP y MySQL para administrar ventas, turnos de caja, producto
 3. En phpMyAdmin, importe `maxikiosco.sql` en una base vacía. El volcado elimina y vuelve a crear las tablas de `maxikiosco`; exporte primero cualquier base que ya contenga información que quiera conservar.
 4. Abra `http://localhost/Proyectos/maxikiosco/maxikiosco.php`.
 5. Inicie sesión con la cuenta administrativa inicial:
-
-   - Usuario: `SISTEMA`
+   - Nombre: `SISTEMA`
+   - Usuario: `1234`
    - Contraseña: se entrega por separado y no está incluida en el repositorio.
 
 Cambie la contraseña inicial antes de usar el sistema con datos reales. Las contraseñas se guardan como hashes.
