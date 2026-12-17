@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de usuario - Maxikiosco</title>
+<style>
+@page { size: A4; margin: 14mm 16mm 16mm; }
+body { font-family: Arial, Helvetica, sans-serif; color:#172b3a; line-height:1.42; font-size:11pt; }
+h1,h2,h3 { color:#001f5b; } h1 { font-size:28pt; } h2 { border-bottom:2px solid #ff0000; padding-bottom:5px; margin-top:20px; }
+.cover { height:245mm; text-align:center; display:flex; flex-direction:column; justify-content:center; page-break-after:always; }
+.cover img { width:170px; margin:0 auto 20px; } .cover .sub { color:#596d7b; font-size:14pt; }
+.toc li { margin:7px 0; } .page { page-break-before:always; }
+.capture { border:1px solid #bcc8d0; border-radius:8px; background:#f5f7f8; padding:14px; text-align:center; margin:12px 0; }
+.capture img { max-width:220px; max-height:170px; object-fit:contain; } .capture p { font-size:9pt; color:#596d7b; margin:7px 0 0; }
+.steps li { margin:7px 0; } .alert { background:#fff3cd; border-left:5px solid #d9a500; padding:10px 12px; }
+.faq b { color:#001f5b; } table { width:100%; border-collapse:collapse; } td,th { border:1px solid #bbc6cd; padding:7px; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <img src="img/Usuario.png" alt="Identidad del sistema">
+  <h1>Manual de usuario</h1>
+  <p class="sub">Sistema Maxikiosco</p>
+  <p>Guía de uso para administradores y operadores</p>
+  <p>Versión 1.1 · 2026</p>
+</section>
+
+<section class="page">
+<h1>Índice</h1>
+<ol class="toc">
+<li><a href="#intro">Introducción</a></li>
+<li><a href="#requisitos">Requisitos</a></li>
+<li><a href="#ingreso">Ingreso y recuperación de acceso</a></li>
+<li><a href="#panel">Panel principal</a></li>
+<li><a href="#turnos">Abrir y cerrar turnos</a></li>
+<li><a href="#tienda">Registrar ventas</a></li>
+<li><a href="#productos">Gestionar productos</a></li>
+<li><a href="#proveedores">Gestionar proveedores</a></li>
+<li><a href="#usuarios">Gestionar usuarios</a></li>
+<li><a href="#roles">Gestionar roles y permisos</a></li>
+<li><a href="#reportes">Consultar reportes</a></li>
+<li><a href="#errores">Mensajes de error frecuentes</a></li>
+<li><a href="#faq">Preguntas frecuentes</a></li>
+<li><a href="#historicas">Consultar ventas históricas</a></li>
+</ol>
+</section>
+
+<section class="page" id="intro">
+<h1>1. Introducción</h1>
+<p>Maxikiosco es un sistema web pensado para registrar ventas, controlar el movimiento de productos y organizar la operación diaria de un negocio de venta minorista.</p>
+<p>Está dirigido a administradores y empleados autorizados. Cada usuario verá únicamente las funciones habilitadas para su perfil.</p>
+<div class="capture"><img src="img/Reporte.png"><p>Ejemplo visual de las herramientas de administración e información del sistema.</p></div>
+</section>
+
+<section class="page" id="requisitos">
+<h1>2. Requisitos</h1>
+<h2>Uso diario</h2>
+<ul><li>Navegador Google Chrome, Microsoft Edge o Firefox actualizado.</li><li>Conexión local al equipo donde se ejecuta XAMPP.</li></ul>
+<h2>Instalación</h2>
+<ol class="steps"><li>Copie la carpeta del proyecto dentro de <code>C:\xampp\htdocs\Proyectos</code>.</li><li>Inicie Apache y MySQL en XAMPP.</li><li>En phpMyAdmin, importe <code>maxikiosco.sql</code> en una base vacía.</li><li>Abra <code>http://localhost/Proyectos/maxikiosco/maxikiosco.php</code>.</li></ol>
+<div class="alert"><b>Precaución:</b> el archivo SQL elimina y vuelve a crear las tablas de <code>maxikiosco</code>. No lo importe sobre una base con datos que quiera conservar; haga una copia de seguridad antes.</div>
+<div class="alert"><b>Nota:</b> mantenga activa la conexión entre la computadora y XAMPP mientras utiliza el sistema.</div>
+</section>
+
+<section class="page" id="ingreso">
+<h1>3. Ingreso y recuperación de acceso</h1>
+<div class="capture"><img src="img/Usuario.png"><p>Captura conceptual de la identificación del usuario.</p></div>
+<ol class="steps">
+<li>Abra la dirección del sistema en el navegador.</li>
+<li>Escriba el usuario en el campo correspondiente.</li>
+<li>Escriba la contraseña.</li>
+<li>Seleccione <b>Iniciar sesión</b>.</li>
+<li>Para salir, seleccione <b>Cerrar sesión</b> en la esquina superior derecha.</li>
+</ol>
+<h2>Datos de prueba</h2>
+<table><tr><th>Usuario</th><th>Contraseña</th><th>Perfil</th></tr><tr><td>SISTEMA</td><td>Entregada por separado</td><td>Administrador inicial</td></tr></table>
+<div class="alert"><b>Importante:</b> la contraseña temporal no está incluida en el proyecto ni en el repositorio. Cámbiela antes de cargar información real y no la reutilice en otros servicios.</div>
+<h2>Recuperar el acceso</h2>
+<p>El sistema no envía contraseñas por correo. Solicite a un administrador que cambie la contraseña desde Usuarios. Por seguridad, las contraseñas existentes no se pueden consultar ni revelar; al editar una cuenta, deje el campo de contraseña vacío para conservarla.</p>
+</section>
+
+<section class="page" id="panel">
+<h1>4. Panel principal</h1>
+<div class="capture"><img src="img/Producto.png"><p>Tarjetas disponibles según los permisos del usuario.</p></div>
+<ol class="steps"><li>Después de ingresar, revise las tarjetas disponibles.</li><li>Seleccione <b>Ver más</b> o <b>Configurar</b> para abrir una función.</li><li>Use <b>Volver</b> dentro de una sección para regresar al panel.</li><li>La función Tienda exige tener un turno abierto.</li></ol>
+</section>
+
+<section class="page" id="turnos">
+<h1>5. Abrir y cerrar turnos</h1>
+<div class="capture"><img src="img/Turno.png"><p>Sección para controlar la caja y el turno activo.</p></div>
+<h2>Abrir turno</h2>
+<ol class="steps"><li>Ingrese a Turnos.</li><li>Seleccione mañana, tarde o noche.</li><li>Escriba usuario y contraseña.</li><li>Indique la caja recibida.</li><li>Seleccione abrir turno.</li></ol>
+<h2>Cerrar turno</h2>
+<ol class="steps"><li>Ingrese a Turnos antes de finalizar la jornada.</li><li>Escriba usuario y contraseña.</li><li>Indique la caja entregada.</li><li>Seleccione cerrar turno.</li></ol>
+<div class="alert">Para vender en la Tienda debe existir un turno abierto.</div>
+</section>
+
+<section class="page" id="tienda">
+<h1>6. Registrar ventas</h1>
+<div class="capture"><img src="img/Tienda.png"><p>Catálogo y carrito de la venta.</p></div>
+<ol class="steps">
+<li>Abra un turno y seleccione Tienda.</li><li>Busque el producto por nombre, código o identificación.</li><li>Seleccione el producto o el botón Agregar.</li><li>Controle las cantidades en el carrito.</li><li>Elija efectivo, tarjeta o QR. Para tarjeta, indique el porcentaje de recargo acordado y revise el total actualizado; QR no agrega ese recargo.</li><li>Para efectivo, indique el dinero recibido y revise el vuelto.</li><li>Seleccione confirmar pago.</li><li>Verifique el aviso de venta registrada y conserve el número mostrado si necesita consultarla.</li></ol>
+<p>Si el producto no tiene stock suficiente, retire cantidad o elija otro artículo.</p>
+<p>La pantalla registra el método de pago seleccionado; no procesa cobros mediante una pasarela bancaria o un proveedor externo.</p>
+</section>
+
+<section class="page" id="productos">
+<h1>7. Gestionar productos</h1>
+<div class="capture"><img src="img/Producto.png"><p>Listado visual de productos.</p></div>
+<ol class="steps">
+<li>Seleccione Productos en el panel.</li><li>Use Buscar y elija dónde buscar: identificación, nombre, código o marca.</li><li>Seleccione Cargar Producto para crear uno.</li><li>Complete nombre, código, precio, stock y marca.</li><li>Use Modificar para actualizar un artículo existente.</li><li>Use Eliminar y confirme el aviso antes de retirar el producto.</li></ol>
+</section>
+
+<section class="page" id="proveedores">
+<h1>8. Gestionar proveedores</h1>
+<div class="capture"><img src="img/Proveedor.png"><p>Listado de proveedores disponibles.</p></div>
+<ol class="steps"><li>Seleccione Proveedores.</li><li>Seleccione Cargar Proveedor para registrar uno nuevo.</li><li>Ingrese nombre, teléfono y correo electrónico.</li><li>Use Modificar para actualizar sus datos.</li><li>Use Eliminar y confirme la operación.</li></ol>
+</section>
+
+<section class="page" id="usuarios">
+<h1>9. Gestionar usuarios</h1>
+<div class="capture"><img src="img/Usuario.png"><p>Administración de cuentas y perfiles.</p></div>
+<ol class="steps"><li>Ingrese a Usuarios.</li><li>Seleccione Cargar Usuario para crear una cuenta.</li><li>Complete nombre, usuario, contraseña y rol.</li><li>Use Modificar para cambiar los datos.</li><li>Use Eliminar y confirme la operación.</li></ol>
+<p>Solo los administradores pueden asignar el rol Administrador. Las contraseñas se guardan como hashes y no se muestran en pantalla.</p>
+</section>
+
+<section class="page" id="roles">
+<h1>10. Gestionar roles y permisos</h1>
+<div class="capture"><img src="img/Roles.png"><p>Configuración visual de permisos.</p></div>
+<ol class="steps"><li>Esta opción está disponible solo para administradores.</li><li>Ingrese a Roles.</li><li>Seleccione las funciones que podrá usar el perfil Usuario.</li><li>Desmarque las funciones que no debe ver.</li><li>Seleccione Guardar permisos.</li></ol>
+<p>Los administradores mantienen acceso completo, incluso a las opciones no marcadas.</p>
+</section>
+
+<section class="page" id="reportes">
+<h1>11. Consultar reportes</h1>
+<div class="capture"><img src="img/Reporte.png"><p>Resumen gráfico de ventas.</p></div>
+<ol class="steps"><li>Seleccione Reportes.</li><li>Elija día, semana, mes o año.</li><li>Seleccione la fecha base para consultar el período, incluso si es anterior.</li><li>Opcionalmente filtre por turno mañana, tarde, noche o sin especificar.</li><li>Revise el total vendido, cantidad de ventas, unidades, promedio y recargos incluidos.</li><li>Consulte la tabla de productos más vendidos si desea ver los mejores resultados.</li></ol>
+</section>
+
+<section class="page" id="errores">
+<h1>12. Mensajes de error frecuentes</h1>
+<table>
+<tr><th>Mensaje</th><th>Qué hacer</th></tr>
+<tr><td>Usuario o contraseña incorrectos</td><td>Revise las mayúsculas y vuelva a escribir los datos.</td></tr>
+<tr><td>Debe abrir un turno</td><td>Ingrese a Turnos, abra uno y vuelva a Tienda.</td></tr>
+<tr><td>Stock insuficiente</td><td>Disminuya la cantidad o espere a cargar nuevo stock.</td></tr>
+<tr><td>No tienes permiso</td><td>Solicite al administrador que habilite la función.</td></tr>
+<tr><td>La sesión venció</td><td>Vuelva a ingresar y recargue la pantalla.</td></tr>
+<tr><td>No se pudo conectar con la base</td><td>Compruebe que Apache y MySQL estén iniciados en XAMPP.</td></tr>
+</table>
+</section>
+
+<section class="page" id="faq">
+<h1>13. Preguntas frecuentes</h1>
+<p class="faq"><b>¿Puedo usar el sistema desde otro equipo?</b><br>Sí, si puede acceder al equipo servidor mediante la red local y se habilita la configuración correspondiente.</p>
+<p class="faq"><b>¿Qué hago si cierro el navegador durante una venta?</b><br>La venta no se registra si no confirmó el pago. Vuelva a la tienda y revise el carrito.</p>
+<p class="faq"><b>¿Se puede vender sin turno abierto?</b><br>No. Debe abrirse un turno para identificar quién realiza la operación.</p>
+<p class="faq"><b>¿Cómo veo las ventas de un día anterior?</b><br>Use Reportes para ver indicadores; para consultar cada venta con sus productos, abra Tienda Antigua y filtre por fecha.</p>
+<p class="faq"><b>¿Quién puede cambiar permisos?</b><br>Únicamente un usuario administrador.</p>
+</section>
+
+<section class="page" id="historicas">
+<h1>14. Consultar ventas históricas</h1>
+<div class="capture"><img src="img/TiendaAntigua.png" alt="Módulo de consulta de ventas"><p>Consulta de ventas guardadas y sus productos.</p></div>
+<ol class="steps">
+<li>Abra <b>Tienda Antigua</b> desde el panel.</li>
+<li>Elija el período: día, semana, mes o año.</li>
+<li>Seleccione una fecha de referencia.</li>
+<li>Opcionalmente filtre por tipo de turno o deje Todos.</li>
+<li>Seleccione <b>Filtrar ventas</b> para actualizar los resultados.</li>
+<li>Revise la cantidad de ventas, productos vendidos e importe total, y el detalle de cada venta: fecha, forma de pago, productos, cantidades e importes.</li>
+</ol>
+<div class="alert">Esta pantalla permite consultar ventas registradas; no modifica ni anula operaciones. Use Reportes cuando necesite gráficos e indicadores agrupados.</div>
+</section>
+</body>
+</html>
